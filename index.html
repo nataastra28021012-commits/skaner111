@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сканер антихрупкости</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 20px;
+        }
+        .survey-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 15px; /* Скругленные края */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Добавлена тень */
+        }
+        h2 {
+            margin-bottom: 10px;
+        }
+        .instruction {
+            margin-bottom: 30px; /* Увеличенный отступ между инструкцией и утверждениями */
+        }
+        .statement {
+            margin-bottom: 35px; /* Увеличенный отступ между утверждениями */
+        }
+        .likert-scale {
+            display: flex;
+            justify-content: space-between;
+        }
+        .likert-scale label {
+            font-size: 14px;
+        }
+        .submit-button, .start-diagnosis, .restart-button {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        .submit-button {
+            background-color: #4CAF50;
+            background-color: #95B9C9; /* Новый цвет кнопки */
+        }
+        .submit-button:hover {
+            background-color: #95B9C9; /* Цвет кнопки не меняется при наведении и нажатии */
+        }
+        .submit-button:hover {
+            background-color: #95B9C9;
+        }
+        .start-diagnosis {
+            background-color: #95B9C9; /* Новый цвет кнопки */
+            width: 7cm;
+            height: 2cm;
+            border-radius: 5px;
+        }
+        .start-diagnosis:hover {
+            background-color: #95B9C9; /* Новый цвет при наведении */
+        }
+        .restart-button {
+            background-color: #95B9C9; /* Новый цвет кнопки */
+            width: 5cm;
+            height: 1cm;
+            border-radius: 5px;
+        }
+        .restart-button:hover {
+            background-color: #95B9C9; /* Новый цвет при наведении */
+        }
+        #result {
+            margin-top: 40px; /* Увеличенный отступ между утверждениями и результатами */
+        }
+    </style>
+</head>
+<body>
+    <div style="display: flex; justify-content: center; align-items: center; text-align: center; margin-bottom: 20px;">
+        <button class="start-diagnosis" onclick="startSurvey()">Начать самодиагностику</button>
+    </div>
+    <div class="survey-container" id="surveyContainer" style="display: none;">
+        <h2 style="text-align: center;">Сканер антихрупкости</h2>
+        <br style="clear: both;">
+        <p class="instruction">Оцени каждое утверждение</p>
+        <form id="likertForm">
+            <div class="statement">
+                <label>1. После каждого сбоя мы делаем короткий разбор</label>
+                <div class="likert-scale">
+                    <label><input type="radio" name="q1" value="0"> Не похоже</label>
+                    <label><input type="radio" name="q1" value="1"> Бывает</label>
+                    <label><input type="radio" name="q1" value="2"> Да, это про нас</label>
+                </div>
+            </div>
+            <div class="statement">
+                <label>2. Команда открыто говорит об ошибках и рисках</label>
+                <div class="likert-scale">
+                    <label><input type="radio" name="q2" value="0"> Не похоже</label>
+                    <label><input type="radio" name="q2" value="1"> Бывает</label>
+                    <label><input type="radio" name="q2" value="2"> Да, это про нас</label>
+                </div>
+            </div>
+            <div class="statement">
+                <label>3. Потеря одного сотрудника не парализует работу</label>
+                <div class="likert-scale">
+                    <label><input type="radio" name="q3" value="0"> Не похоже</label>
+                    <label><input type="radio" name="q3" value="1"> Бывает</label>
+                    <label><input type="radio" name="q3" value="2"> Да, это про нас</label>
+                </div>
+            </div>
+            <div class="statement">
+                <label>4. Процессы документированы и воспроизводимы</label>
+                <div class="likert-scale">
+                    <label><input type="radio" name="q4" value="0"> Не похоже</label>
+                    <label><input type="radio" name="q4" value="1"> Бывает</label>
+                    <label><input type="radio" name="q4" value="2"> Да, это про нас</label>
+                </div>
+            </div>
+            <div class="statement">
+                <label>5. Есть зарезервированные ресурсы под эксперименты</label>
+                <div class="likert-scale">
+                    <label><input type="radio" name="q5" value="0"> Не похоже</label>
+                    <label><input type="radio" name="q5" value="1"> Бывает</label>
+                    <label><input type="radio" name="q5" value="2"> Да, это про нас</label>
+                </div>
+            </div>
+            <div class="statement">
+                <label>6. Приоритеты корректируются по сигналам, а не «раз в квартал»</label>
+                <div class="likert-scale">
+                    <label><input type="radio" name="q6" value="0"> Не похоже</label>
+                    <label><input type="radio" name="q6" value="1"> Бывает</label>
+                    <label><input type="radio" name="q6" value="2"> Да, это про нас</label>
+                </div>
+            </div>
+            <div class="statement">
+                <label>7. После кризиса мы фиксируем, что именно усилили (процесс, роль, стандарт, метрику)</label>
+                <div class="likert-scale">
+                    <label><input type="radio" name="q7" value="0"> Не похоже</label>
+                    <label><input type="radio" name="q7" value="1"> Бывает</label>
+                    <label><input type="radio" name="q7" value="2"> Да, это про нас</label>
+                </div>
+            </div>
+            <div class="statement">
+                <label>8. Руководитель не является единственной точкой принятия решений</label>
+                <div class="likert-scale">
+                    <label><input type="radio" name="q8" value="0"> Не похоже</label>
+                    <label><input type="radio" name="q8" value="1"> Бывает</label>
+                    <label><input type="radio" name="q8" value="2"> Да, это про нас</label>
+                </div>
+            </div>
+            <button type="button" class="submit-button" onclick="calculateResult()">Посмотреть результаты</button>
+        </form>
+        <div id="result"></div>
+    </div>
+    <script>
+        function startSurvey() {
+            document.getElementById('surveyContainer').style.display = 'block';
+            document.querySelector('.start-diagnosis').style.display = 'none';
+        }
+
+        function calculateResult() {
+            let score = 0;
+            let allAnswered = true;
+            const formElements = document.getElementById('likertForm').elements;
+            const radios = document.querySelectorAll('input[type="radio"]');
+            for (let i = 0; i < radios.length; i += 3) {
+                if (!(radios[i].checked || radios[i + 1].checked || radios[i + 2].checked)) {
+                    allAnswered = false;
+                    break;
+                }
+            }
+            if (!allAnswered) {
+                document.getElementById('result').innerHTML = '<p>Необходимо ответить на все вопросы</p>';
+                return;
+            }
+            for (let i = 0; i < formElements.length; i++) {
+                if (formElements[i].checked) {
+                    score += parseInt(formElements[i].value);
+                }
+            }
+            const resultDiv = document.getElementById('result');
+            let interpretation = '';
+            // Добавляем фон для интерпретации
+            const resultStyle = 'background-color: #B0E897; padding: 15px; border-radius: 20px; text-align: center; display: inline-block;';
+            if (score >= 0 && score <= 5) {
+                interpretation = 'Сейчас твоя управленческая система показывает хрупкое состояние: начни с защиты ядра и устранения «точек отказа».';
+            } else if (score >= 6 && score <= 11) {
+                interpretation = 'Сейчас твоя управленческая система показывает устойчивое состояние: встрой практику разборов и быстрых экспериментов.';
+            } else if (score >= 12 && score <= 16) {
+                interpretation = 'Сейчас твоя управленческая система выглядит антихрупкой: масштабируй сильные стороны и не перегружай систему контролем.';
+            }
+            resultDiv.innerHTML = `<p style="${resultStyle}">${interpretation}</p><div style='display: flex; justify-content: center;'><button class='restart-button' id='restartBtn' onclick='restartSurvey()'>Пройти заново</button></div>`;
+            document.querySelector('.submit-button').style.display = 'none';
+        }
+
+        function restartSurvey() {
+            const formElements = document.getElementById('likertForm').elements;
+            for (let i = 0; i < formElements.length; i++) {
+                if (formElements[i].type === 'radio') {
+                    formElements[i].checked = false;
+                }
+            }
+            document.getElementById('result').innerHTML = '';
+            document.querySelector('.submit-button').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
